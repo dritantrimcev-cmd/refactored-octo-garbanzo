@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Po.in.tex — Scouting Techtextil 2026</title>
+<style>
+:root{--lime:#95C11F;--indigo:#3E4A9B;--blue:#5C7DBA;--lime-l:#EEF5DC;--indigo-l:#E8EAF4;--blue-l:#E6EDF6;--warn:#FFF3CD;--warn-b:#7B3500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;background:#f4f5f8;color:#1a1a1a;padding-bottom:40px}
+header{background:var(--indigo);color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.hdr-title{font-size:15px;font-weight:700;letter-spacing:.3px}
+.hdr-sub{font-size:11px;opacity:.75;margin-top:3px}
+.lang-wrap{display:flex;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden}
+.lang-btn{padding:5px 13px;border:none;background:transparent;color:#fff;cursor:pointer;font-size:12px;font-weight:600;transition:background .2s}
+.lang-btn.on{background:var(--lime);color:#111}
+.wrap{max-width:700px;margin:0 auto;padding:14px 14px 0}
+.tabs{display:flex;background:#fff;border-radius:10px;padding:4px;margin-bottom:14px;gap:3px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tab{flex:1;padding:8px 4px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;color:#666;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:4px}
+.tab.on{background:var(--indigo);color:#fff}
+.badge{background:var(--lime);color:#111;font-size:10px;font-weight:700;padding:1px 6px;border-radius:9px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:12px}
+.card-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--indigo);margin-bottom:14px;padding-bottom:7px;border-bottom:2px solid var(--indigo-l)}
+.fg{margin-bottom:13px}
+.lbl{font-size:11px;font-weight:700;color:#555;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.req{color:var(--indigo)}
+.fw{display:flex;gap:7px;align-items:flex-start}
+input[type=text],textarea{flex:1;border:1.5px solid #ddd;border-radius:8px;padding:8px 11px;font-size:14px;font-family:inherit;resize:vertical;transition:border .2s;background:#fff;color:#1a1a1a;width:100%}
+input[type=text]{min-height:38px;resize:none}
+textarea{min-height:78px}
+input:focus,textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(62,74,155,.09)}
+.vbtn{width:38px;height:38px;border:1.5px solid #ddd;border-radius:8px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;transition:all .2s}
+.vbtn:hover{border-color:var(--indigo);background:var(--indigo-l)}
+.vbtn.rec{border-color:#e53935;background:#ffebee;animation:pulse 1s infinite}
+.vbtn.off{opacity:.3;cursor:not-allowed}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.vs{font-size:11px;color:#e53935;min-height:15px;margin-top:3px}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{padding:9px 16px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .18s}
+.btn-i{background:var(--indigo);color:#fff}.btn-i:hover{background:#2d3680}
+.btn-l{background:var(--lime);color:#111}.btn-l:hover{background:#7da819}
+.btn-o{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo)}.btn-o:hover{background:var(--indigo-l)}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:#4a6aa0}
+.btn-d{background:#fff;color:#e53935;border:1.5px solid #e53935}.btn-d:hover{background:#ffebee}
+.btn-sm{padding:5px 10px;font-size:12px}
+.rc{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.07);border-left:4px solid var(--lime)}
+.rc-h{display:flex;justify-content:space-between;align-items:flex-start}
+.rc-co{font-size:15px;font-weight:700;color:var(--indigo)}
+.rc-pe{font-size:12px;color:#777;margin-top:2px}
+.rc-dt{font-size:11px;color:#aaa;white-space:nowrap;margin-left:8px}
+.rc-pr{font-size:12px;color:#888;margin-top:6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rc-ac{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.det{margin-top:11px;border-top:1px solid #f0f0f0;padding-top:11px}
+.dl{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px}
+.dv{font-size:13px;color:#333;margin-top:2px;white-space:pre-wrap;margin-bottom:9px}
+.empty{text-align:center;padding:36px 20px;color:#bbb}
+.empty i{font-size:42px;display:block;margin-bottom:10px}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--indigo);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.2);transform:translateY(60px);opacity:0;transition:all .3s;z-index:999;pointer-events:none}
+.toast.on{transform:translateY(0);opacity:1}
+@media(max-width:480px){.wrap{padding:10px}.card{padding:13px}.btn{padding:7px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="hdr-title">Po.in.tex — Scouting Techtextil 2026</div>
+    <div class="hdr-sub" id="hSub">Appunti di visita · <b id="hN">0</b> schede</div>
+  </div>
+  <div class="lang-wrap">
+    <button class="lang-btn on" onclick="setL('it')">🇮🇹 IT</button>
+    <button class="lang-btn" onclick="setL('en')">🇬🇧 EN</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab on" onclick="showT('form')" id="tForm">✏️ <span id="tFLbl">Nuova Scheda</span></button>
+    <button class="tab" onclick="showT('list')" id="tList">📋 <span id="tLLbl">Schede</span> <span class="badge" id="bdg">0</span></button>
+    <button class="tab" onclick="showT('exp')" id="tExp">📤 <span id="tELbl">Esporta</span></button>
+  </div>
+
+  <!-- FORM -->
+  <div id="pForm">
+    <div class="card">
+      <div class="card-title" id="s1t">🏢 Identificazione</div>
+      <div class="fg">
+        <div class="lbl"><span id="l0">Nome dell'Azienda</span> <span class="req">*</span></div>
+        <div class="fw"><input type="text" id="f0" placeholder="es. DESION GmbH"><button class="vbtn" id="vb0" onclick="tVoice(0)">🎤</button></div>
+        <div class="vs" id="vs0"></div>
+      </div>
+      <div class="fg">
+        <div class="lbl"><span id="l1">Nome dell'Intervistato</span></div>
+        <div class="fw"><input type="text" id="f1" placeholder="es. Dr. Hans Müller, CEO"><button class="vbtn" id="vb1" onclick="tVoice(1)">🎤</button></div>
+        <div class="vs" id="vs1"></div>
+      </div>
+      <div class="fg">
+        <div class="lbl"><span id="l2">Profilo Aziendale</span></div>
+        <div class="fw"><textarea id="f2" rows="3" placeholder="Cosa producono? Dimensioni, sede, specializzazioni..."></textarea><button class="vbtn" id="vb2" onclick="tVoice(2)">🎤</button></div>
+        <div class="vs" id="vs2"></div>
+      </div>
+      <div class="fg">
+        <div class="lbl"><span id="l5">Padiglione / Stand</span></div>
+        <div class="fw"><input type="text" id="f5" placeholder="es. Hall 12.0, Stand E86"><button class="vbtn" id="vb5" onclick="tVoice(5)">🎤</button></div>
+        <div class="vs" id="vs5"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="s2t">🌟 Informazioni di Fiera</div>
+      <div class="fg">
+        <div class="lbl"><span id="l3">Novità Presentate in Fiera 2026</span></div>
+        <div class="fw"><textarea id="f3" rows="4" placeholder="Prodotti lanciati, dimostrazioni, innovazioni presentate..."></textarea><button class="vbtn" id="vb3" onclick="tVoice(3)">🎤</button></div>
+        <div class="vs" id="vs3"></div>
+      </div>
+      <div class="fg">
+        <div class="lbl"><span id="l4">Tecnologie Distintive</span></div>
+        <div class="fw"><textarea id="f4" rows="3" placeholder="Processi, materiali, software, brevetti, vantaggi tecnici..."></textarea><button class="vbtn" id="vb4" onclick="tVoice(4)">🎤</button></div>
+        <div class="vs" id="vs4"></div>
+      </div>
+      <div class="fg">
+        <div class="lbl"><span id="l6">Mercati e Settori di Riferimento</span></div>
+        <div class="fw"><textarea id="f6" rows="3" placeholder="Automotive, rail, sportswear, aeronautico..."></textarea><button class="vbtn" id="vb6" onclick="tVoice(6)">🎤</button></div>
+        <div class="vs" id="vs6"></div>
+      </div>
+      <div class="fg">
+        <div class="lbl"><span id="l7">Certificazioni</span></div>
+        <div class="fw"><textarea id="f7" rows="2" placeholder="OEKO-TEX, GRS, ISO 9001, EN 45545-2..."></textarea><button class="vbtn" id="vb7" onclick="tVoice(7)">🎤</button></div>
+        <div class="vs" id="vs7"></div>
+      </div>
+      <div class="fg">
+        <div class="lbl"><span id="l8">Note / Contatti / Follow-up</span></div>
+        <div class="fw"><textarea id="f8" rows="3" placeholder="Biglietti da visita, azioni future, link, note libere..."></textarea><button class="vbtn" id="vb8" onclick="tVoice(8)">🎤</button></div>
+        <div class="vs" id="vs8"></div>
+      </div>
+    </div>
+
+    <div class="brow">
+      <button class="btn btn-l" onclick="saveRec()">💾 <span id="btnSave">Salva Scheda</span></button>
+      <button class="btn btn-o" onclick="clearF()">🗑️ <span id="btnClear">Pulisci</span></button>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div id="pList" style="display:none">
+    <div id="rcCount" style="font-size:12px;color:#888;margin-bottom:10px"></div>
+    <div id="rcList"></div>
+  </div>
+
+  <!-- EXPORT -->
+  <div id="pExp" style="display:none">
+    <div class="card">
+      <div class="card-title" id="exCSVt">📊 Esporta in Excel / CSV</div>
+      <p style="font-size:13px;color:#666;margin-bottom:12px" id="exCSVd">Tutte le schede in formato CSV, apribile in Excel, Numbers o Google Sheets.</p>
+      <button class="btn btn-l" onclick="expCSV()">⬇️ <span id="btnCSV">Scarica CSV per Excel</span></button>
+    </div>
+    <div class="card">
+      <div class="card-title" id="exWordT">📝 Esporta in Word</div>
+      <p style="font-size:13px;color:#666;margin-bottom:12px" id="exWordD">Schede formattate come documento Word (.doc), pronte per elaborazione.</p>
+      <button class="btn btn-b" onclick="expWord()">⬇️ <span id="btnWord">Scarica Documento Word</span></button>
+    </div>
+    <div class="card">
+      <div class="card-title" id="exDelT">🗑️ Gestione Dati</div>
+      <p style="font-size:13px;color:#666;margin-bottom:12px" id="exDelD">Cancella tutte le schede salvate (irreversibile).</p>
+      <button class="btn btn-d" onclick="delAll()"><span id="btnDel">Cancella tutti i dati</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SK='ptx26';
+const FN=['company','person','profile','hall','news','tech','markets','certs','notes'];
+const FLS=['f0','f1','f2','f5','f3','f4','f6','f7','f8'];
+
+let lang='it', activeV=null, rec=null, editId=null, exp={};
+
+const TX={
+it:{
+  hSub:'Appunti di visita · ',hN:' schede',
+  tF:'Nuova Scheda',tL:'Schede',tE:'Esporta',
+  s1:'🏢 Identificazione',s2:'🌟 Informazioni di Fiera',
+  l:['Nome dell\'Azienda','Nome dell\'Intervistato','Profilo Aziendale','Novità Presentate in Fiera 2026','Tecnologie Distintive','Padiglione / Stand','Mercati e Settori di Riferimento','Certificazioni','Note / Contatti / Follow-up'],
+  ph:['es. DESION GmbH','es. Dr. Hans Müller, CEO','Cosa producono? Dimensioni, sede, specializzazioni...','Prodotti lanciati, dimostrazioni, innovazioni...','Processi, materiali, software, brevetti...','es. Hall 12.0, Stand E86','Automotive, rail, sportswear, aeronautico...','OEKO-TEX, GRS, ISO 9001, EN 45545-2...','Biglietti da visita, azioni future, link, note libere...'],
+  save:'Salva Scheda',update:'Aggiorna Scheda',clear:'Pulisci',
+  csv:'Scarica CSV per Excel',word:'Scarica Documento Word',del:'Cancella tutti i dati',
+  exCSVt:'📊 Esporta in Excel / CSV',exCSVd:'Tutte le schede in formato CSV, apribile in Excel, Numbers o Google Sheets.',
+  exWT:'📝 Esporta in Word',exWD:'Schede formattate come documento Word (.doc), pronte per elaborazione.',
+  exDT:'🗑️ Gestione Dati',exDD:'Cancella tutte le schede salvate (irreversibile).',
+  empty:'Nessuna scheda. Vai su «Nuova Scheda» per iniziare.',
+  n:' schede salvate','n1':'1 scheda salvata',
+  tSaved:'✅ Scheda salvata!',tCleared:'Pulito',tDel:'Scheda eliminata',tCSV:'📊 CSV esportato',tWord:'📝 Word esportato',tAll:'Tutti i dati cancellati',
+  rec:'🔴 Registrazione in corso... (tocca 🎤 per fermare)',
+  noV:'Microfono non supportato. Usa Chrome o Edge.',
+  confDel:'Eliminare questa scheda?',confAll:'Cancellare TUTTE le schede? Irreversibile.',
+  edit:'✏️ Modifica',remove:'🗑️ Elimina',expand:'▼ Dettagli',collapse:'▲ Chiudi',
+  date:'Data'
+},
+en:{
+  hSub:'Fair visit notes · ',hN:' records',
+  tF:'New Record',tL:'Records',tE:'Export',
+  s1:'🏢 Company Info',s2:'🌟 Fair Information',
+  l:['Company Name','Interviewee Name','Company Profile','News at Fair 2026','Distinctive Technologies','Hall / Stand','Reference Markets & Sectors','Certifications','Notes / Contacts / Follow-up'],
+  ph:['e.g. DESION GmbH','e.g. Dr. Hans Müller, CEO','What do they produce? Size, location, specializations...','Launched products, demos, innovations...','Processes, materials, software, patents...','e.g. Hall 12.0, Stand E86','Automotive, rail, sportswear, aerospace...','OEKO-TEX, GRS, ISO 9001, EN 45545-2...','Business cards, follow-up actions, links, free notes...'],
+  save:'Save Record',update:'Update Record',clear:'Clear Form',
+  csv:'Download CSV for Excel',word:'Download Word Document',del:'Delete all data',
+  exCSVt:'📊 Export to Excel / CSV',exCSVd:'All records in CSV format, openable in Excel, Numbers or Google Sheets.',
+  exWT:'📝 Export to Word',exWD:'Records formatted as a Word document (.doc), ready for reporting.',
+  exDT:'🗑️ Data Management',exDD:'Delete all saved records (irreversible).',
+  empty:'No records yet. Go to «New Record» to start.',
+  n:' records saved','n1':'1 record saved',
+  tSaved:'✅ Record saved!',tCleared:'Cleared',tDel:'Record deleted',tCSV:'📊 CSV exported',tWord:'📝 Word exported',tAll:'All data cleared',
+  rec:'🔴 Recording... (tap 🎤 to stop)',
+  noV:'Microphone not supported. Use Chrome or Edge.',
+  confDel:'Delete this record?',confAll:'Delete ALL records? Irreversible.',
+  edit:'✏️ Edit',remove:'🗑️ Delete',expand:'▼ Details',collapse:'▲ Close',
+  date:'Date'
+}};
+
+const t=k=>TX[lang][k]||k;
+function tx(id,k){const e=document.getElementById(id);if(e)e.textContent=t(k);}
+function setL(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('on',b.textContent.includes(l.toUpperCase())));
+  applyTx();
+  updList();
+  updHdr();
+  if(rec){rec.lang=l==='it'?'it-IT':'en-US';}
+}
+function applyTx(){
+  const T=TX[lang];
+  tx('hSub','hSub'); document.getElementById('hSub').innerHTML=T.hSub+'<b id="hN">'+getRecs().length+'</b>'+T.hN;
+  tx('tFLbl','tF');tx('tLLbl','tL');tx('tELbl','tE');
+  tx('s1t','s1');tx('s2t','s2');
+  FLS.forEach((fid,i)=>{
+    const idx=[0,1,2,5,3,4,6,7,8][i];
+    tx('l'+[0,1,2,3,4,5,6,7,8][i],'l');
+    document.getElementById('l'+[0,1,2,3,4,5,6,7,8][i]).textContent=T.l[idx];
+    const f=document.getElementById(fid);
+    if(f) f.placeholder=T.ph[idx];
+  });
+  // Re-map label ids: l0=company(0), l1=person(1), l2=profile(2), l3=news(3), l4=tech(4), l5=hall(5), l6=markets(6), l7=certs(7), l8=notes(8)
+  [0,1,2,3,4,5,6,7,8].forEach(i=>{
+    const el=document.getElementById('l'+i);
+    if(el) el.textContent=T.l[i];
+  });
+  const fOrder=[0,1,2,5,3,4,6,7,8];
+  fOrder.forEach((fi,i)=>{
+    const el=document.getElementById('f'+i);
+    if(el) el.placeholder=T.ph[fi];
+  });
+  document.getElementById('btnSave').textContent=editId?T.update:T.save;
+  tx('btnClear','clear');tx('btnCSV','csv');tx('btnWord','word');tx('btnDel','del');
+  tx('exCSVt','exCSVt');tx('exCSVd','exCSVd');
+  tx('exWordT','exWT');tx('exWordD','exWD');
+  tx('exDelT','exDT');tx('exDelD','exDD');
+}
+function showT(tab){
+  ['Form','List','Exp'].forEach(n=>{
+    document.getElementById('p'+n).style.display=n.toLowerCase()===tab?'block':'none';
+    document.getElementById('t'+n).classList.toggle('on',n.toLowerCase()===tab);
+  });
+  if(tab==='list') updList();
+}
+function getRecs(){try{return JSON.parse(localStorage.getItem(SK)||'[]');}catch(e){return[];}}
+function setRecs(r){localStorage.setItem(SK,JSON.stringify(r));}
+function updHdr(){const n=getRecs().length;const T=TX[lang];document.getElementById('hSub').innerHTML=T.hSub+'<b>'+n+'</b>'+T.hN;}
+function updBdg(){document.getElementById('bdg').textContent=getRecs().length;}
+function getVal(i){const el=document.getElementById('f'+i);return el?el.value.trim():'';}
+function saveRec(){
+  const company=getVal(0);
+  if(!company){alert(lang==='it'?'Inserisci il nome dell\'azienda':'Enter the company name');return;}
+  const now=new Date().toLocaleString(lang==='it'?'it-IT':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const r={id:editId||''+Date.now(),date:now,
+    company:getVal(0),person:getVal(1),profile:getVal(2),
+    news:getVal(3),tech:getVal(4),hall:getVal(5),
+    markets:getVal(6),certs:getVal(7),notes:getVal(8)};
+  const recs=getRecs();
+  if(editId){const i=recs.findIndex(x=>x.id===editId);if(i>=0)recs[i]=r;else recs.push(r);editId=null;}
+  else recs.push(r);
+  setRecs(recs);
+  clearF(true);
+  updHdr();updBdg();
+  toast(t('tSaved'));
+}
+function clearF(silent){
+  for(let i=0;i<=8;i++){const e=document.getElementById('f'+i);if(e)e.value='';}
+  editId=null;
+  document.getElementById('btnSave').textContent=t('save');
+  if(!silent)toast(t('tCleared'));
+}
+function delRec(id){
+  if(!confirm(t('confDel')))return;
+  setRecs(getRecs().filter(r=>r.id!==id));
+  updList();updHdr();updBdg();toast(t('tDel'));
+}
+function editRec(id){
+  const r=getRecs().find(x=>x.id===id);if(!r)return;
+  editId=id;
+  const keys=['company','person','profile','news','tech','hall','markets','certs','notes'];
+  const fids=[0,1,2,3,4,5,6,7,8];
+  fids.forEach((fi,i)=>{const e=document.getElementById('f'+fi);if(e)e.value=r[keys[i]]||'';});
+  document.getElementById('btnSave').textContent=t('update');
+  showT('form');window.scrollTo(0,0);
+}
+function delAll(){
+  if(!confirm(t('confAll')))return;
+  localStorage.removeItem(SK);
+  updList();updHdr();updBdg();toast(t('tAll'));
+}
+const LBL=()=>{
+  const T=TX[lang];
+  return {company:T.l[0],person:T.l[1],profile:T.l[2],news:T.l[3],tech:T.l[4],hall:T.l[5],markets:T.l[6],certs:T.l[7],notes:T.l[8]};
+};
+function updList(){
+  const recs=getRecs();
+  const L=LBL();
+  const el=document.getElementById('rcList');
+  const cnt=document.getElementById('rcCount');
+  const T=TX[lang];
+  cnt.textContent=recs.length===0?'':recs.length===1?T.n1:recs.length+T.n;
+  updBdg();
+  if(!recs.length){el.innerHTML=`<div class="empty"><div>📋</div><p>${T.empty}</p></div>`;return;}
+  el.innerHTML=[...recs].reverse().map(r=>{
+    const on=exp[r.id];
+    const det=on?`<div class="det">
+      ${['profile','news','tech','markets','certs','hall','notes'].map(k=>r[k]?`<div class="dl">${L[k]}</div><div class="dv">${h(r[k])}</div>`:'').join('')}
+      <div class="dl">${T.date}</div><div class="dv">${r.date}</div>
+    </div>`:'';
+    return `<div class="rc"><div class="rc-h"><div><div class="rc-co">${h(r.company)}</div>${r.person?`<div class="rc-pe">${h(r.person)}</div>`:''}</div><div class="rc-dt">${r.date}</div></div>
+    ${r.news?`<div class="rc-pr">${h(r.news.slice(0,160))}</div>`:''}
+    <div class="rc-ac">
+      <button class="btn btn-o btn-sm" onclick="tog('${r.id}')">${on?T.collapse:T.expand}</button>
+      <button class="btn btn-o btn-sm" onclick="editRec('${r.id}')">${T.edit}</button>
+      <button class="btn btn-d btn-sm" onclick="delRec('${r.id}')">${T.remove}</button>
+    </div>${det}</div>`;
+  }).join('');
+}
+function tog(id){exp[id]=!exp[id];updList();}
+function h(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function expCSV(){
+  const recs=getRecs();
+  if(!recs.length){alert(lang==='it'?'Nessuna scheda':'No records');return;}
+  const L=LBL();
+  const T=TX[lang];
+  const keys=['company','person','profile','news','tech','hall','markets','certs','notes','date'];
+  const heads=keys.map(k=>k==='date'?'"'+T.date+'"':'"'+L[k]+'"').join(',');
+  const rows=recs.map(r=>keys.map(k=>'"'+(r[k]||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  dl('PoInTex_Scouting_Techtextil2026.csv','\uFEFF'+heads+'\n'+rows,'text/csv;charset=utf-8;');
+  toast(t('tCSV'));
+}
+function expWord(){
+  const recs=getRecs();
+  if(!recs.length){alert(lang==='it'?'Nessuna scheda':'No records');return;}
+  const L=LBL();
+  const T=TX[lang];
+  let html=`<html><head><meta charset="UTF-8"><style>
+body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;margin:2.5cm 2cm}
+h1{font-size:16pt;color:#3E4A9B;border-bottom:3pt solid #95C11F;padding-bottom:8pt;margin-top:24pt;margin-bottom:4pt}
+.meta{font-size:9.5pt;color:#888;margin-bottom:14pt}
+.lbl{font-size:9pt;color:#5C7DBA;font-weight:bold;text-transform:uppercase;letter-spacing:.5pt;margin-top:10pt;margin-bottom:2pt}
+.val{font-size:11pt;white-space:pre-wrap;color:#111}
+.cover{text-align:center;margin-bottom:36pt;border-bottom:1.5pt solid #95C11F;padding-bottom:18pt}
+.ct{font-size:22pt;color:#3E4A9B;font-weight:bold}.cs{font-size:12pt;color:#5C7DBA}
+hr{border:none;border-top:1pt solid #ddd;margin:20pt 0}
+</style></head><body>
+<div class="cover"><div class="ct">Po.in.tex</div><div class="cs">Scouting Report — Techtextil &amp; Texprocess 2026</div>
+<p style="color:#bbb;font-size:9.5pt;margin-top:10pt">${new Date().toLocaleDateString(lang==='it'?'it-IT':'en-GB',{day:'2-digit',month:'long',year:'numeric'})}</p></div>`;
+  recs.forEach((r,i)=>{
+    html+=`<h1>${i+1}. ${h(r.company)}</h1>`;
+    html+=`<div class="meta">${[r.person&&h(r.person),r.hall&&h(r.hall),r.date].filter(Boolean).join(' · ')}</div>`;
+    ['profile','news','tech','markets','certs','notes'].forEach(k=>{
+      if(r[k]) html+=`<div class="lbl">${L[k]}</div><div class="val">${h(r[k])}</div>`;
+    });
+    if(i<recs.length-1) html+='<hr>';
+  });
+  html+='</body></html>';
+  dl('PoInTex_Scouting_Techtextil2026.doc',html,'application/msword');
+  toast(t('tWord'));
+}
+function dl(name,content,mime){
+  const b=new Blob([content],{type:mime});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a');a.href=u;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('on');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600);
+}
+
+// ─── VOICE ───────────────────────────────────────────────
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const voiceOK=!!SR;
+if(!voiceOK){
+  for(let i=0;i<=8;i++){const b=document.getElementById('vb'+i);if(b){b.classList.add('off');b.title=TX.it.noV;}}
+}
+let manualStop=false;
+function initSR(){
+  if(!voiceOK||rec)return;
+  rec=new SR();
+  // continuous=false: ascolta UNA frase alla volta e si riavvia da solo.
+  // Su Android Chrome la modalità continuous=true riparte internamente a metà
+  // frase e ritrascrive l'audio già sentito, causando parole ripetute.
+  // Riascoltare un'unica frase per volta evita questo overlap.
+  rec.continuous=false;rec.interimResults=true;
+  rec.lang=lang==='it'?'it-IT':'en-US';
+  rec.onresult=e=>{
+    let fin='',int='';
+    for(let i=e.resultIndex;i<e.results.length;i++)
+      e.results[i].isFinal?fin+=e.results[i][0].transcript:int+=e.results[i][0].transcript;
+    if(fin&&activeV!==null){
+      const el=document.getElementById('f'+activeV);
+      if(el){el.value+=(el.value&&!el.value.endsWith(' ')?'. ':'')+fin.trim()+' ';}
+    }
+    if(activeV!==null) document.getElementById('vs'+activeV).textContent=int?'🎤 '+int:TX[lang].rec;
+  };
+  rec.onerror=e=>{
+    // 'no-speech' e 'aborted' sono normali tra una frase e l'altra: lascia
+    // che sia onend a decidere se riavviare. Altri errori interrompono.
+    if(e.error==='no-speech'||e.error==='aborted')return;
+    stopV();
+  };
+  rec.onend=()=>{
+    if(activeV!==null&&!manualStop){
+      try{rec.start();}catch(e){}
+    }
+  };
+}
+function tVoice(i){
+  if(!voiceOK){document.getElementById('vs'+i).textContent=TX[lang].noV;return;}
+  if(!rec)initSR();
+  if(activeV===i){stopV();return;}
+  if(activeV!==null)stopV();
+  manualStop=false;
+  activeV=i;rec.lang=lang==='it'?'it-IT':'en-US';
+  try{rec.start();}catch(e){}
+  document.getElementById('vb'+i).classList.add('rec');
+  document.getElementById('vs'+i).textContent=TX[lang].rec;
+}
+function stopV(){
+  if(activeV===null)return;
+  manualStop=true;
+  const p=activeV;activeV=null;
+  try{rec.stop();}catch(e){}
+  const b=document.getElementById('vb'+p);if(b)b.classList.remove('rec');
+  const v=document.getElementById('vs'+p);if(v)v.textContent='';
+}
+
+// ─── INIT ────────────────────────────────────────────────
+applyTx();updHdr();updBdg();
+</script>
+</body>
+</html>
